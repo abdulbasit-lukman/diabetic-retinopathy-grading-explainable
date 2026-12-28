@@ -1,0 +1,10 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.npz
+models/
+results/metrics_smoke.json
+gradcam_overlay.png

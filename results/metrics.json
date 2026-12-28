@@ -1,0 +1,274 @@
+{
+  "dataset": {
+    "name": "IDRiD disease grading (Indian Diabetic Retinopathy Image Dataset)",
+    "official_train": {
+      "images": 413,
+      "grade_0": 134,
+      "grade_1": 20,
+      "grade_2": 136,
+      "grade_3": 74,
+      "grade_4": 49
+    },
+    "official_test": {
+      "images": 103,
+      "grade_0": 34,
+      "grade_1": 5,
+      "grade_2": 32,
+      "grade_3": 19,
+      "grade_4": 13
+    },
+    "licence": "CC BY 4.0 (original release and HF conversion)",
+    "patient_eye_ids_available": false
+  },
+  "protocol": "Stratified 5-fold cross-validation (seed 42) inside the official train split for model selection; final head retrained on all official-train images; official test split evaluated once. Image-level splits: no patient/eye IDs are available, so same-patient leakage across folds/splits cannot be ruled out.",
+  "model": {
+    "backbone": "MobileNetV2 (ImageNet-pretrained, frozen), 224x224 input, black-border crop",
+    "head": "Multinomial logistic regression (C=0.03 selected by CV, class_weight=balanced) on standardised 1280-d pooled features",
+    "augmentation": "Horizontal flip (training images only, via flipped features; flipped copies stay in the same CV fold)",
+    "seed": 42,
+    "smoke_run": false
+  },
+  "cross_validation_official_train": {
+    "logistic_regression_C_0.003": {
+      "cv_quadratic_weighted_kappa_mean": 0.7639081497253366,
+      "cv_quadratic_weighted_kappa_std": 0.02311318592665126,
+      "cv_accuracy_mean": 0.571436967381722,
+      "fold_qwks": [
+        0.778025406730555,
+        0.7561842918985776,
+        0.8014708507372104,
+        0.7461203271921106,
+        0.7377398720682302
+      ]
+    },
+    "logistic_regression_C_0.01": {
+      "cv_quadratic_weighted_kappa_mean": 0.76338198303015,
+      "cv_quadratic_weighted_kappa_std": 0.027030745953314336,
+      "cv_accuracy_mean": 0.571378195709668,
+      "fold_qwks": [
+        0.7812627593630526,
+        0.7568796731673476,
+        0.8051134881294025,
+        0.7451771732988941,
+        0.728476821192053
+      ]
+    },
+    "logistic_regression_C_0.03": {
+      "cv_quadratic_weighted_kappa_mean": 0.7645712077955626,
+      "cv_quadratic_weighted_kappa_std": 0.017134440195008656,
+      "cv_accuracy_mean": 0.5834851601528064,
+      "fold_qwks": [
+        0.7616523083719903,
+        0.7518969878132904,
+        0.7976748546784174,
+        0.760797342192691,
+        0.7508345459214243
+      ]
+    },
+    "logistic_regression_C_0.1": {
+      "cv_quadratic_weighted_kappa_mean": 0.7613019125166178,
+      "cv_quadratic_weighted_kappa_std": 0.0255921396762437,
+      "cv_accuracy_mean": 0.5882750514252131,
+      "fold_qwks": [
+        0.7677637876445034,
+        0.7261764817413068,
+        0.8045745038681467,
+        0.7571602434077079,
+        0.7508345459214243
+      ]
+    },
+    "regression_to_grade_ridge_alpha1000": {
+      "cv_quadratic_weighted_kappa_mean": 0.7650419969352821,
+      "cv_quadratic_weighted_kappa_std": 0.03156276194149712,
+      "cv_accuracy_mean": 0.467205406993829,
+      "fold_qwks": [
+        0.8270055989210838,
+        0.7437906634373368,
+        0.7602805666345758,
+        0.7503092587306118,
+        0.7438238969528022
+      ]
+    },
+    "cumulative_binary_logistic_C_0.01": {
+      "cv_quadratic_weighted_kappa_mean": 0.7797747424952859,
+      "cv_quadratic_weighted_kappa_std": 0.027237655558591825,
+      "cv_accuracy_mean": 0.6053188363208933,
+      "fold_qwks": [
+        0.7836062154552091,
+        0.741024997310189,
+        0.8114656571119524,
+        0.805716434749906,
+        0.7570604078491727
+      ]
+    }
+  },
+  "selected_C": 0.03,
+  "test": {
+    "n": 103,
+    "quadratic_weighted_kappa": 0.49575273227658845,
+    "accuracy": 0.44660194174757284,
+    "macro_f1": 0.3604389004389004,
+    "mean_absolute_grade_error": 0.9029126213592233,
+    "within_one_grade_rate": 0.7281553398058253,
+    "per_grade": {
+      "grade_0_No DR": {
+        "support": 34,
+        "precision": 0.5806451612903226,
+        "recall_sensitivity": 0.5294117647058824,
+        "specificity_one_vs_rest": 0.8115942028985508,
+        "f1": 0.5538461538461539
+      },
+      "grade_1_Mild NPDR": {
+        "support": 5,
+        "precision": 0.0,
+        "recall_sensitivity": 0.0,
+        "specificity_one_vs_rest": 0.9387755102040817,
+        "f1": 0.0
+      },
+      "grade_2_Moderate NPDR": {
+        "support": 32,
+        "precision": 0.40476190476190477,
+        "recall_sensitivity": 0.53125,
+        "specificity_one_vs_rest": 0.647887323943662,
+        "f1": 0.4594594594594595
+      },
+      "grade_3_Severe NPDR": {
+        "support": 19,
+        "precision": 0.4117647058823529,
+        "recall_sensitivity": 0.3684210526315789,
+        "specificity_one_vs_rest": 0.8809523809523809,
+        "f1": 0.3888888888888889
+      },
+      "grade_4_Proliferative DR": {
+        "support": 13,
+        "precision": 0.5714285714285714,
+        "recall_sensitivity": 0.3076923076923077,
+        "specificity_one_vs_rest": 0.9666666666666667,
+        "f1": 0.4
+      }
+    },
+    "referable_dr_grade_ge_2": {
+      "true_referable": 64,
+      "true_non_referable": 39,
+      "tp": 52,
+      "fn": 12,
+      "fp": 14,
+      "tn": 25,
+      "sensitivity": 0.8125,
+      "specificity": 0.6410256410256411
+    },
+    "confusion_matrix": {
+      "labels": [
+        "0 No DR",
+        "1 Mild",
+        "2 Moderate",
+        "3 Severe",
+        "4 Proliferative"
+      ],
+      "matrix_rows_true_cols_pred": [
+        [
+          18,
+          4,
+          11,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          2,
+          17,
+          6,
+          2
+        ],
+        [
+          3,
+          0,
+          8,
+          7,
+          1
+        ],
+        [
+          2,
+          0,
+          4,
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "gradcam_examples": [
+    {
+      "caption": "Grade 0, correct",
+      "image_id": "test-0019",
+      "true_grade": 0,
+      "predicted_grade": 0,
+      "probabilities": {
+        "grade_0": 0.9994528889656067,
+        "grade_1": 0.00019724745652638376,
+        "grade_2": 0.00034794767270796,
+        "grade_3": 1.5652202591809328e-06,
+        "grade_4": 3.067946181545267e-07
+      }
+    },
+    {
+      "caption": "Grade 2, correct",
+      "image_id": "test-0053",
+      "true_grade": 2,
+      "predicted_grade": 2,
+      "probabilities": {
+        "grade_0": 0.00028251935145817697,
+        "grade_1": 0.0005821030354127288,
+        "grade_2": 0.9947541952133179,
+        "grade_3": 0.004249861463904381,
+        "grade_4": 0.00013138081703800708
+      }
+    },
+    {
+      "caption": "Grade 4, correct",
+      "image_id": "test-0098",
+      "true_grade": 4,
+      "predicted_grade": 4,
+      "probabilities": {
+        "grade_0": 6.904436133936542e-08,
+        "grade_1": 3.3194828574778512e-06,
+        "grade_2": 0.0004981228848919272,
+        "grade_3": 0.003555616596713662,
+        "grade_4": 0.9959428906440735
+      }
+    },
+    {
+      "caption": "Grade 2 read as 0 (referable miss)",
+      "image_id": "test-0060",
+      "true_grade": 2,
+      "predicted_grade": 0,
+      "probabilities": {
+        "grade_0": 0.9446611404418945,
+        "grade_1": 0.00797649472951889,
+        "grade_2": 0.046881262212991714,
+        "grade_3": 5.071125633548945e-05,
+        "grade_4": 0.00043053869740106165
+      }
+    },
+    {
+      "caption": "Grade 2 read as 3 (mistake)",
+      "image_id": "test-0067",
+      "true_grade": 2,
+      "predicted_grade": 3,
+      "probabilities": {
+        "grade_0": 8.37976549519226e-05,
+        "grade_1": 0.000422871729824692,
+        "grade_2": 0.0024201187770813704,
+        "grade_3": 0.9905449151992798,
+        "grade_4": 0.006528322119265795
+      }
+    }
+  ]
+}
